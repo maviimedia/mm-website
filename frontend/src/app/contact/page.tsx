@@ -42,8 +42,8 @@ export default function Contact() {
                 support@maviimedia.com
               </a>
               <br />
-              <a className="contact__link" href="tel:+919619431065">
-                +91 9619431065
+              <a className="contact__link" href="tel:+919172354728">
+                +91 9172354728
               </a>
             </p>
           </div>

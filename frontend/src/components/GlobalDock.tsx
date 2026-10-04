@@ -11,7 +11,7 @@ if (typeof window !== "undefined") {
 
 const DOCK_ITEMS = [
   { id: 1, label: "ABOUT", icon: "/about.svg", href: "/about" },
-  { id: 2, label: "PHONE", icon: "/phone.svg", href: "tel:+919619431065" },
+  { id: 2, label: "PHONE", icon: "/phone.svg", href: "tel:+919172354728" },
   { id: 3, label: "WORKS", icon: "/works.svg", href: "/" },
   { id: 4, label: "CONTACT", icon: "/contact.svg", href: "/contact" },
   { id: 5, label: "EMAIL", icon: "/email.svg", href: "mailto:info@example.com" },
