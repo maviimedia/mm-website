@@ -168,8 +168,8 @@ export default function Contact() {
               >
                 <p>
                   For business services, contact our sales team at{" "}
-                  <a className="contact__link" href="mailto:jyoti@maviimedia.com">
-                    jyoti@maviimedia.com
+                  <a className="contact__link" href="mailto:shahid@maviimedia.com">
+                    shahid@maviimedia.com
                   </a>
                   . A proposal and timeline will be shared according to your requirements.
                 </p>

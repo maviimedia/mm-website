@@ -35,10 +35,10 @@ export default function Footer() {
               +91 91723 54728
             </a>
             <a
-              href="mailto:jyoti@maviimedia.com"
+              href="mailto:shahid@maviimedia.com"
               className="block text-sm leading-7 text-white transition-colors hover:text-[#0022FF]"
             >
-              jyoti@maviimedia.com
+              shahid@maviimedia.com
             </a>
           </div>
 
