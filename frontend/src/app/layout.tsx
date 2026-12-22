@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import SmoothScroll from "../components/SmoothScroll";
 import TopAnnouncement from "../components/TopAnnouncement";
 import MobileFloatingBar from "@/components/MobileFloatingBar";
 import FloatingBar from "@/components/FloatingBar";
@@ -58,16 +57,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
-        <TopAnnouncement />
-        <SmoothScroll>
-          <Header />
-          {children}
-          <Footer />
-        </SmoothScroll>
-        <FloatingBar />
-        <PopupForm />
-      </body>
+    <body>
+      <TopAnnouncement />
+      <Header />
+      {children}
+      <Footer />
+      <FloatingBar />
+      <PopupForm />
+    </body>
     </html>
   );
 }
