@@ -4,7 +4,6 @@ import { supabase } from "../lib/supabase";
 import MediaGrid from "../components/MediaGrid";
 import TechPlatforms from "../components/TechPlatforms";
 import Testimonials from "../components/Testimonials";
-import Services from "../components/Services";
 
 export default async function Home() {
   const { data: allWorks } = await supabase
@@ -67,8 +66,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      <Services />
 
       <section id="media" className="media border-t border-white/10 pt-16 lg:pt-24">
         <div className="mavii_wrap">
