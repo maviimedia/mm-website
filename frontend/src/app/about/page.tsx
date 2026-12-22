@@ -1,147 +1,140 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About MAVIIMEDIA studio and philosophy.",
+  description:
+    "Maviimedia builds businesses from ideas through technology. Based in Camp, Pune.",
 };
+
+const journey = [
+  {
+    id: "01",
+    stage: "Idea",
+    title: "Your idea, understood properly",
+    description:
+      "We start with the business, not the screens. Who it serves, how it earns, and what the first version must prove.",
+  },
+  {
+    id: "02",
+    stage: "Build",
+    title: "Product and technology together",
+    description:
+      "Design, software and systems built as one complete product, ready for real users and real operations.",
+  },
+  {
+    id: "03",
+    stage: "Launch",
+    title: "Live in the market, on time",
+    description:
+      "Strict timelines and clear communication take the product to your customers without last-minute chaos.",
+  },
+  {
+    id: "04",
+    stage: "Grow",
+    title: "Support after launch",
+    description:
+      "Launch is the starting line. We stay as your technology partner with 24/7 client support as the business grows.",
+  },
+];
+
+const clients = [
+  { name: "APNA", logo: "/clients/APNA.png" },
+  { name: "EDFORCE", logo: "/clients/EDFORCE.png" },
+  { name: "GODREJ", logo: "/clients/GODREJ.png" },
+  { name: "KLONOO", logo: "/clients/KLONOO.png" },
+  { name: "KYROS", logo: "/clients/KYROS.png" },
+  { name: "Laptop Studio", logo: "/clients/LAPTOP%20STUDIO.png" },
+  { name: "LOCOLAYER", logo: "/clients/LOCOLAYER.png" },
+  { name: "Retro Station", logo: "/clients/RETRO%20STATION.png" },
+  { name: "SOUL", logo: "/clients/SOUL.png" },
+  { name: "XTL", logo: "/clients/XTL.png" },
+];
 
 export default function AboutPage() {
   return (
-    <main style={{ backgroundColor: "#000000", minHeight: "100vh" }}>
-      <nav className="bc-container" style={{ backgroundColor: "#000000" }}>
-        <div className="mavii_wrap">
-          <ol className="bc-list">
-            <li className="bc-item">
-              <Link href="/" className="bc-link">Home</Link>
-            </li>
-            <li className="bc-item">
-              <span className="bc-current">About</span>
-            </li>
-          </ol>
-        </div>
-      </nav>
+    <main className="min-h-screen bg-black px-6 py-14 text-white lg:px-10 lg:py-20">
+      <div className="mavii_wrap">
+        <h1 className="max-w-2xl font-['ArizonaFlare'] text-3xl font-light leading-tight sm:text-4xl">
+          We build businesses from ideas, through technology. Based in Camp,
+          Pune.
+        </h1>
 
-      <section className="ci-section" style={{ backgroundColor: "#000000", paddingBlock: "80px", paddingBottom: "40px" }}>
-        <div className="mavii_wrap">
-          <div className="ci-title-wrapper" style={{ marginBottom: "30px" }}>
-            <span className="ci-pill">Brand Talk | Market Walk</span>
+        <div className="mt-16 grid gap-10 lg:grid-cols-[420px_1fr] lg:gap-16">
+          <div className="overflow-hidden rounded-[10px] bg-white/[0.06]">
+            <img
+              src="/shahid_khan_founder.webp"
+              alt="Shahid Khan, Founder of Maviimedia"
+              className="aspect-[4/5] h-full w-full object-cover"
+            />
           </div>
-          <h1 className="ci-main-title" style={{ margin: 0, maxWidth: "1000px" }}>
-            WE DON'T JUST DESIGN. WE ENGINEER DIGITAL DOMINANCE.
-          </h1>
-        </div>
-      </section>
-
-      <section className="section-pp" style={{ backgroundColor: "#000000", paddingBlock: "60px" }}>
-        <div className="mavii_wrap">
-          <div className="pp-section">
-            <h2 style={{ color: "#ffffff" }}>The Manifesto</h2>
-            <p style={{ color: "#a7a9ac", fontSize: "16px", lineHeight: "1.6", maxWidth: "800px" }}>
-              Maviimedia wasn't built to be just another service provider. We step in as your true partners—treating your business with the exact same dedication as our own. When you hire us, you can finally breathe, knowing your vision is secured by strict timelines, absolute transparency, and a relentless pursuit of perfection.
+          <div className="flex flex-col justify-center">
+            <h2 className="font-['ArizonaFlare'] text-4xl font-light leading-tight">
+              Founder Message
+            </h2>
+            <p className="mt-6 font-['ArizonaFlare'] text-3xl font-light leading-snug sm:text-4xl">
+              &ldquo;You bring the idea. We take responsibility for building
+              the business around it — product, technology, launch and support,
+              as your true partner.&rdquo;
             </p>
-            <p style={{ color: "#a7a9ac", fontSize: "16px", lineHeight: "1.6", maxWidth: "800px" }}>
-              Our work is deeply rooted in strategy, ensuring that every design decision serves a functional, calculated purpose in the broader market landscape. We do not just make things look good; we make them work flawlessly.
-            </p>
+            <p className="mt-8 text-base font-medium">Shahid Khan</p>
+            <p className="mt-1 text-sm text-[#a7a9ac]">Founder, Maviimedia</p>
           </div>
         </div>
-      </section>
 
-      <section className="ci-section" style={{ backgroundColor: "#000000", borderTop: "1px solid rgba(255,255,255,0.05)", paddingBlock: "80px" }}>
-        <div className="mavii_wrap">
-          <div className="wrk-header">
-            <h2 className="wrk-label">Core Capabilities</h2>
-          </div>
-          <div className="ci-grid" style={{ marginTop: "50px" }}>
-            <div className="ci-group">
-              <span className="ci-label" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "15px" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c5151b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 20h9"></path>
-                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                </svg>
-                01. Strategic Rebranding
-              </span>
-              <p className="ci-value" style={{ color: "#a7a9ac" }}>
-                Transforming existing identities into market-leading brand presences. We elevate visual languages, messaging, and overall positioning to resonate deeply with premium audiences and outshine competitors.
-              </p>
-            </div>
-            
-            <div className="ci-group">
-              <span className="ci-label" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "15px" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c5151b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-                02. SaaS & Platform Building
-              </span>
-              <p className="ci-value" style={{ color: "#a7a9ac" }}>
-                Developing robust, scalable digital platforms and software solutions. We focus on delivering seamless user experiences backed by powerful, modern technological stacks designed for longevity.
-              </p>
-            </div>
-
-            <div className="ci-group">
-              <span className="ci-label" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "15px" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c5151b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
-                03. Digital Architecture
-              </span>
-              <p className="ci-value" style={{ color: "#a7a9ac" }}>
-                Structuring comprehensive online ecosystems. From high-conversion landing pages to complex corporate websites, we engineer digital environments that drive meaningful engagement and retention.
-              </p>
-            </div>
+        <div className="mt-24">
+          <h2 className="font-['ArizonaFlare'] text-4xl font-light leading-tight">
+            Our Journey
+          </h2>
+          <div className="relative mt-12">
+            <div className="absolute bottom-0 left-[7px] top-0 w-px bg-white/15 lg:left-1/2" />
+            {journey.map((step, index) => (
+              <article
+                key={step.id}
+                className="relative grid gap-3 pb-14 pl-10 last:pb-0 lg:grid-cols-2 lg:gap-24 lg:pl-0"
+              >
+                <span className="absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full bg-white lg:left-1/2 lg:-translate-x-1/2" />
+                <div className={index % 2 === 1 ? "lg:order-2" : "lg:text-right"}>
+                  <p className="font-['ArizonaFlare'] text-2xl font-light leading-tight">
+                    {step.id}. {step.stage}
+                  </p>
+                  <p className="mt-2 font-['ArizonaFlare'] text-2xl font-light leading-tight text-white/85">
+                    {step.title}
+                  </p>
+                </div>
+                <p
+                  className={
+                    index % 2 === 1
+                      ? "text-sm leading-6 text-[#a7a9ac] lg:order-1 lg:ml-auto lg:max-w-md lg:text-right"
+                      : "max-w-md text-sm leading-6 text-[#a7a9ac]"
+                  }
+                >
+                  {step.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
-      </section>
 
-      <section className="section-pp" style={{ backgroundColor: "#000000", borderTop: "1px solid rgba(255,255,255,0.05)", paddingBlock: "80px" }}>
-        <div className="mavii_wrap">
-          <div className="pp-section">
-            <h2 style={{ color: "#ffffff", marginBottom: "30px" }}>The Standard</h2>
-            <ul className="pp-list" style={{ maxWidth: "100%", margin: 0 }}>
-              <li style={{ marginBottom: "15px" }}>
-                <strong style={{ color: "#ffffff", fontFamily: "var(--ff-label)" }}>Execution:</strong> <span style={{ color: "#a7a9ac" }}>On-Time Delivery, Strict Project Timelines, Project Tracking.</span>
-              </li>
-              <li style={{ marginBottom: "15px" }}>
-                <strong style={{ color: "#ffffff", fontFamily: "var(--ff-label)" }}>Integrity:</strong> <span style={{ color: "#a7a9ac" }}>Transparent Communication, Detailed Agreements, Data Confidentiality.</span>
-              </li>
-              <li style={{ marginBottom: "15px" }}>
-                <strong style={{ color: "#ffffff", fontFamily: "var(--ff-label)" }}>Quality:</strong> <span style={{ color: "#a7a9ac" }}>Professional Documentation, Quality Revisions, 24/7 Client Support, Customized Solutions.</span>
-              </li>
-            </ul>
+        <div className="mt-24">
+          <h2 className="font-['ArizonaFlare'] text-4xl font-light leading-tight">
+            Beloved Clients
+          </h2>
+          <div className="mt-10 grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-3 lg:grid-cols-5">
+            {clients.map((client) => (
+              <div
+                key={client.name}
+                className="flex h-28 items-center justify-center border-b border-r border-white/10 px-6"
+              >
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  className="max-h-24 w-auto object-contain opacity-60 transition-opacity duration-200 hover:opacity-100"
+                />
+              </div>
+            ))}
           </div>
         </div>
-      </section>
-
-      <section className="ci-section" style={{ backgroundColor: "#000000", borderTop: "1px solid rgba(255,255,255,0.05)", paddingBlock: "80px" }}>
-        <div className="mavii_wrap">
-          <div className="wrk-header">
-            <h2 className="wrk-label">Services Index</h2>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "25px", marginTop: "50px" }}>
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "20px" }}>
-              <span className="ci-label" style={{ color: "#ffffff", letterSpacing: "0.05em", fontSize: "14px" }}>01. SAAS Development</span>
-            </div>
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "20px" }}>
-              <span className="ci-label" style={{ color: "#ffffff", letterSpacing: "0.05em", fontSize: "14px" }}>02. Chrome Extension Development</span>
-            </div>
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "20px" }}>
-              <span className="ci-label" style={{ color: "#ffffff", letterSpacing: "0.05em", fontSize: "14px" }}>03. Website Development</span>
-            </div>
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "20px" }}>
-              <span className="ci-label" style={{ color: "#ffffff", letterSpacing: "0.05em", fontSize: "14px" }}>04. UI Design & Branding</span>
-            </div>
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "20px" }}>
-              <span className="ci-label" style={{ color: "#ffffff", letterSpacing: "0.05em", fontSize: "14px" }}>05. MVP Building</span>
-            </div>
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "20px" }}>
-              <span className="ci-label" style={{ color: "#ffffff", letterSpacing: "0.05em", fontSize: "14px" }}>06. Mobile Application</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

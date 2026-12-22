@@ -2,76 +2,103 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <section id="footer" className="footer-pp" role="contentinfo" aria-label="Site Footer">
+    <footer className="border-t border-white/10 bg-black px-6 pb-10 text-white lg:px-10">
       <div className="mavii_wrap">
-        <div className="footer-pp__top-card">
-          <div className="footer-pp__info">
-            <div className="footer-pp__block footer-pp__block--year">
-              <div className="footer-pp__label">
-                <span>Project Completed</span>
-              </div>
-              <div className="footer-pp__value footer-pp__year">103*</div>
-            </div>
-            <div className="footer-pp__block footer-pp__block--location">
-              <div className="footer-pp__label">
-                <span>Location</span>
-              </div>
-              <div className="footer-pp__value footer-pp__location">Mumbai, India</div>
-            </div>
+        <div className="grid gap-10 rounded-b-[22px] bg-[#c5151b] p-8 text-[#100e0e] sm:p-10 lg:grid-cols-2 lg:p-12">
+          <div>
+            <p className="border-t border-black/35 pt-3 text-xs font-bold uppercase tracking-[0.06em] text-white/85">
+              Projects Done
+            </p>
+            <p className="mt-4 font-['ArizonaFlare'] text-7xl font-light leading-none lg:text-8xl">
+              23+
+            </p>
+          </div>
+          <div>
+            <p className="border-t border-black/35 pt-3 text-xs font-bold uppercase tracking-[0.06em] text-white/85">
+              Location
+            </p>
+            <p className="mt-4 font-['ArizonaFlare'] text-5xl font-light leading-none sm:text-6xl lg:text-7xl">
+              Pune, India
+            </p>
           </div>
         </div>
 
-        <div className="footer-pp__grid">
-          <div className="footer-pp__col">
-            <h4 className="footer-pp__heading">Get in touch</h4>
-            <a className="footer-pp__link" href="mailto:contact@maviimedia.com">
-              contact@maviimedia.com
+        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+          <div>
+            <h4 className="mb-4 text-xs font-normal tracking-[0.04em] text-[#a7a9ac]">
+              Get in touch
+            </h4>
+            <a
+              href="tel:+919172354728"
+              className="block text-sm leading-7 text-white transition-colors hover:text-[#0022FF]"
+            >
+              +91 91723 54728
             </a>
-            <a className="footer-pp__link" href="mailto:jyoti@maviimedia.com">
+            <a
+              href="mailto:jyoti@maviimedia.com"
+              className="block text-sm leading-7 text-white transition-colors hover:text-[#0022FF]"
+            >
               jyoti@maviimedia.com
             </a>
           </div>
-          <div className="footer-pp__col">
-            <h4 className="footer-pp__heading">Connect</h4>
-            <Link className="footer-pp__link" href="https://www.facebook.com/maviimedia/">
+
+          <div>
+            <h4 className="mb-4 text-xs font-normal tracking-[0.04em] text-[#a7a9ac]">
+              Connect
+            </h4>
+            <Link
+              href="https://www.facebook.com/maviimedia/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-sm leading-7 text-white transition-colors hover:text-[#0022FF]"
+            >
               Facebook
             </Link>
-            <Link className="footer-pp__link" href="https://www.instagram.com/maviimedia/">
+            <Link
+              href="https://www.instagram.com/maviimedia/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-sm leading-7 text-white transition-colors hover:text-[#0022FF]"
+            >
               Instagram
             </Link>
           </div>
-          <div className="footer-pp__col">
-            <h4 className="footer-pp__heading">Location</h4>
-            <p className="footer-pp__text">
-              Goregaon East
+
+          <div>
+            <h4 className="mb-4 text-xs font-normal tracking-[0.04em] text-[#a7a9ac]">
+              Location
+            </h4>
+            <a
+              href="https://share.google/BwB3Me7JSQO5PNMnR"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-sm leading-7 text-white transition-colors hover:text-[#0022FF]"
+            >
+              Sterling Centre, 506, Camp
               <br />
-              Mumbai—400065
-            </p>
+              Pune, India
+            </a>
           </div>
-          <div className="footer-pp__col">
-            <h4 className="footer-pp__heading">Ventures</h4>
-            <p className="footer-pp__text">
-              Mumbai
-              <br />
-              Pune
-            </p>
+
+          <div>
+            <h4 className="mb-4 text-xs font-normal tracking-[0.04em] text-[#a7a9ac]">
+              Policy
+            </h4>
+            <Link
+              href="/privacy"
+              className="block text-sm leading-7 text-white transition-colors hover:text-[#0022FF]"
+            >
+              Privacy Policy
+            </Link>
           </div>
         </div>
 
-        <div className="footer-pp__legal">
-          <span className="footer-pp__small">Maviimedia</span>
-          <span className="footer-pp__dot" aria-hidden="true">
-            •
-          </span>
-          <span className="footer-pp__small">© 2026</span>
-          <span className="footer-pp__dot" aria-hidden="true">
-            •
-          </span>
-          <Link className="footer-pp__small footer-pp__link--muted" href="/privacy">
-            Privacy
-          </Link>
+        <div className="border-t border-white/10 pt-8 text-center">
+          <p className="text-xs leading-6 text-white/60">
+            © 2026 Maviimedia. All rights reserved.
+          </p>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }
