@@ -10,7 +10,7 @@ export default async function Home() {
 
   return (
     <>
-      <section className="py-20 px-6 lg:px-10 text-white">
+      <section className="py-20 px-6 lg:px-10 text-black">
         <div className="mavii_wrap flex flex-col lg:flex-row gap-12 lg:gap-24">
           <div className="w-full lg:w-1/2 flex flex-col items-start">
             <p className="font-['ArizonaFlare'] text-xl md:text-3xl lg:text-3xl leading-none font-light">
@@ -44,10 +44,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="media" className="media border-t border-white/10 pt-16 lg:pt-24">
+      <section id="media" className="media border-t border-black/10 pt-16 lg:pt-24">
         <div className="mavii_wrap">
           <div className="w-full text-center mb-12 lg:mb-16">
-            <h2 className="font-['ArizonaFlare'] pt-4 text-4xl sm:text-6xl lg:text-7xl font-light text-white tracking-tight uppercase">
+            <h2 className="font-['ArizonaFlare'] pt-4 text-4xl sm:text-6xl lg:text-7xl font-light text-black tracking-tight uppercase">
               #ClientWorks
             </h2>
           </div>
@@ -55,9 +55,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="bg-black py-6 text-center">
+      <section className="bg-white py-6 text-center">
         <div className="mavii_wrap px-6 lg:px-10">
-          <h2 className="font-['HelveestiLabel'] text-[20px] tracking-[0.12em] uppercase text-[#7d7d7d] mb-12">
+          <h2 className="font-['HelveestiLabel'] text-[20px] tracking-[0.12em] uppercase text-black mb-12">
             #Beloved Clients
           </h2>
           
@@ -90,29 +90,29 @@ export default async function Home() {
             `}</style>
             
             <div className="animate-marquee">
-              <img src="/clients/APNA.png" alt="APNA" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/EDFORCE.png" alt="EDFORCE" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/GODREJ.png" alt="GODREJ" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/KLONOO.png" alt="KLONOO" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/KYROS.png" alt="KYROS" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/LAPTOP%20STUDIO.png" alt="LAPTOP STUDIO" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/LOCOLAYER.png" alt="LOCOLAYER" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/RETRO%20STATION.png" alt="RETRO STATION" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/SOUL.png" alt="SOUL" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/XTL.png" alt="XTL" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/APNA.png" alt="APNA" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/EDFORCE.png" alt="EDFORCE" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/GODREJ.png" alt="GODREJ" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/KLONOO.png" alt="KLONOO" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/KYROS.png" alt="KYROS" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/LAPTOP%20STUDIO.png" alt="LAPTOP STUDIO" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/LOCOLAYER.png" alt="LOCOLAYER" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/RETRO%20STATION.png" alt="RETRO STATION" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/SOUL.png" alt="SOUL" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/XTL.png" alt="XTL" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
             </div>
             
             <div className="animate-marquee" aria-hidden="true">
-              <img src="/clients/APNA.png" alt="APNA" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/EDFORCE.png" alt="EDFORCE" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/GODREJ.png" alt="GODREJ" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/KLONOO.png" alt="KLONOO" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/KYROS.png" alt="KYROS" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/LAPTOP%20STUDIO.png" alt="LAPTOP STUDIO" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/LOCOLAYER.png" alt="LOCOLAYER" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/RETRO%20STATION.png" alt="RETRO STATION" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/SOUL.png" alt="SOUL" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
-              <img src="/clients/XTL.png" alt="XTL" className="client-logo opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/APNA.png" alt="APNA" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/EDFORCE.png" alt="EDFORCE" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/GODREJ.png" alt="GODREJ" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/KLONOO.png" alt="KLONOO" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/KYROS.png" alt="KYROS" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/LAPTOP%20STUDIO.png" alt="LAPTOP STUDIO" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/LOCOLAYER.png" alt="LOCOLAYER" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/RETRO%20STATION.png" alt="RETRO STATION" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/SOUL.png" alt="SOUL" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
+              <img src="/clients/XTL.png" alt="XTL" className="client-logo brightness-0 opacity-50 hover:opacity-100 transition-opacity duration-250" />
             </div>
           </div>
         </div>

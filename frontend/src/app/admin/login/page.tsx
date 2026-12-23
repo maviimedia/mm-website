@@ -42,7 +42,7 @@ export default function AdminLogin() {
         </div>
 
         {errorMessage && (
-          <div className="p-3 bg-red-950/40 border border-red-500/50 rounded text-red-400 text-xs text-center font-mono">
+          <div className="p-3 bg-red-50 border border-red-500/50 rounded text-red-600 text-xs text-center font-mono">
             {errorMessage}
           </div>
         )}
@@ -50,11 +50,11 @@ export default function AdminLogin() {
         <form action={handleSubmit} className="flex flex-col gap-10">
           <div className="flex flex-col gap-8">
             <div className="relative flex flex-col">
-              <label htmlFor="username" className="text-[11px] font-semibold tracking-widest uppercase text-white/80">
+              <label htmlFor="username" className="text-[11px] font-semibold tracking-widest uppercase text-black/80">
                 Username
               </label>
               <div className="relative flex items-center">
-                <svg className="absolute left-0 w-4 h-4 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg className="absolute left-0 w-4 h-4 text-black/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
                 <input
@@ -63,18 +63,18 @@ export default function AdminLogin() {
                   type="text"
                   required
                   style={{ fontFamily: "var(--ff-body)" }}
-                  className="w-full py-2.5 pl-7 bg-transparent border-b border-white/20 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors"
+                  className="w-full py-2.5 pl-7 bg-transparent border-b border-black/20 text-sm text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors"
                   placeholder="e.g., admin.maviimedia"
                 />
               </div>
             </div>
 
             <div className="relative flex flex-col">
-              <label htmlFor="password" className="text-[11px] font-semibold tracking-widest uppercase text-white/80">
+              <label htmlFor="password" className="text-[11px] font-semibold tracking-widest uppercase text-black/80">
                 Password
               </label>
               <div className="relative flex items-center">
-                <svg className="absolute left-0 w-4 h-4 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg className="absolute left-0 w-4 h-4 text-black/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
                 <input
@@ -83,13 +83,13 @@ export default function AdminLogin() {
                   type={showPassword ? "text" : "password"}
                   required
                   style={{ fontFamily: "var(--ff-body)" }}
-                  className="w-full py-2.5 pl-7 pr-9 bg-transparent border-b border-white/20 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors"
+                  className="w-full py-2.5 pl-7 pr-9 bg-transparent border-b border-black/20 text-sm text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors"
                   placeholder="Enter your secure password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-0 p-1.5 text-white/40 hover:text-white transition-colors focus:outline-none"
+                  className="absolute right-0 p-1.5 text-black/40 hover:text-black transition-colors focus:outline-none"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
@@ -116,7 +116,7 @@ export default function AdminLogin() {
                 backgroundColor: "var(--pp-card-red)", 
                 color: "var(--page-ink)" 
               }}
-              className="w-full py-3 text-[11px] font-bold tracking-[0.15em] uppercase transition-all duration-300 ease-out transform hover:bg-white hover:text-black hover:-translate-y-0.5 hover:shadow-[0_4px_15px_rgba(255,255,255,0.1)] active:translate-y-0 disabled:opacity-50"
+              className="w-full py-3 text-[11px] font-bold tracking-[0.15em] uppercase transition-all duration-300 ease-out transform hover:bg-black hover:text-white hover:-translate-y-0.5 hover:shadow-[0_4px_15px_rgba(255,255,255,0.1)] active:translate-y-0 disabled:opacity-50"
             >
               {loading ? "Authenticating..." : "Authenticate"}
             </button>

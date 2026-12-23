@@ -28,7 +28,7 @@ export default function Loading() {
         height: "100dvh",
         display: "grid",
         placeItems: "center",
-        backgroundColor: "#000000",
+        backgroundColor: "#ffffff",
         zIndex: 9999,
       }}
     >
@@ -38,7 +38,7 @@ export default function Loading() {
           width: "clamp(240px, 72vw, 420px)",
           height: "44px",
           borderRadius: "9999px",
-          border: "4px solid #ffffff",
+          border: "4px solid #111111",
           backgroundColor: "rgba(255, 255, 255, 0.08)",
           overflow: "hidden",
           boxSizing: "border-box",

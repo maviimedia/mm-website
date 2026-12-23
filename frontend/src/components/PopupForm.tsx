@@ -93,7 +93,7 @@ export default function PopupForm() {
 
   return (
     <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 p-4 will-change-transform">
-      <div className="modal-scrollable relative w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-2xl bg-[#EBEBEB] p-8 text-[#111111] shadow-2xl">
+      <div className="modal-scrollable relative w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-8 text-[#111111] shadow-2xl">
         <button
           type="button"
           onClick={() => setIsOpen(false)}

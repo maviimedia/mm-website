@@ -25,9 +25,9 @@
 }
 
 :root {
-  color-scheme: dark;
-  --page-bg: #000000;
-  --page-ink: #ffffff;
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --page-ink: #000000;
   --container-max: 1280px;
   --container-pad: clamp(16px, 4vw, 32px);
   --section-pad-block: clamp(32px, 6vw, 80px);
@@ -36,22 +36,22 @@
   --ff-body: "HelveestiUI", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   --ff-label: "HelveestiLabel", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 
-  --header-bg: #000000;
-  --header-fg: #f2f2f2;
-  --header-fg-muted: #ffffff;
-  --header-nav-fg: #ffffff;
+  --header-bg: #ffffff;
+  --header-fg: #111111;
+  --header-fg-muted: #111111;
+  --header-nav-fg: #111111;
   --header-height: 92px;
   --page-max-w: 1440px;
   --side-pad: 24px;
   --logo-size: 84px;
 
-  --pp-bg: #000000;            
-  --pp-bg-elev: #1a1b1b;       
+  --pp-bg: #ffffff;            
+  --pp-bg-elev: #f4f4f4;       
   --pp-card-red: #c5151b;      
-  --pp-text: #f2f2f2;         
-  --pp-muted: #a7a9ac;        
+  --pp-text: #111111;         
+  --pp-muted: #6e6e6e;        
   --pp-line: rgba(0, 0, 0, 0.35);
-  --pp-divider: rgba(255,255,255,0.06);
+  --pp-divider: rgba(0,0,0,0.08);
   --pp-radius-panel: 10px;
   --pp-radius-card: 22px;
   --pp-space-2: 8px;
@@ -275,8 +275,8 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 }
 
 .media {
-  --media-bg: #000000;
-  --media-frame-color: #000000;
+  --media-bg: #ffffff;
+  --media-frame-color: #ffffff;
   --media-frame-thickness: 18px;     
   --media-divider-thickness: 16px;   
   --media-content-max: 1320px;       
@@ -384,11 +384,11 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 }
 
 .contact {
-  --contact-bg: #000000;
-  --contact-text: #ffffff;
+  --contact-bg: #ffffff;
+  --contact-text: #111111;
   --contact-subtle: #6e6e6e;
-  --contact-border: #ffffff;
-  --contact-accent: #ffffff;
+  --contact-border: rgba(0,0,0,0.15);
+  --contact-accent: #111111;
   --contact-gap-lg: 56px;
   --contact-gap-md: 28px;
   --contact-gap-sm: 12px;
@@ -508,7 +508,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   --pp-ink: var(--page-ink, #e5e7eb);
   --pp-muted: var(--page-muted, #9aa4b2);
   --pp-accent: var(--brand, #c5151b);
-  --pp-border: rgba(255,255,255,.12);
+  --pp-border: rgba(0,0,0,.12);
   background: var(--pp-bg);
   color: var(--pp-ink);
   padding-block: clamp(40px, 7vw, 88px);
@@ -543,7 +543,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   border: 1px solid var(--pp-border);
   border-radius: 0px;
   padding: .9rem 1rem;
-  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+  background: #f4f4f4;
 }
 .pp-toc ul {
   display: flex;
@@ -558,7 +558,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   text-decoration: none;
   font-size: 14px;
   color: #c5151b;
-  border-bottom: 1px dashed rgba(255,255,255,.25);
+  border-bottom: 1px dashed rgba(0,0,0,.25);
 }
 .pp-toc a:hover { border-bottom-style: solid; }
 .pp-section {
@@ -603,13 +603,13 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 }
 
 .bc-container {
-  --bc-bg: #000000;
-  --bc-text-muted: #a7a9ac;
-  --bc-text-active: #ffffff;
-  --bc-separator: #ffffff33;
+  --bc-bg: #ffffff;
+  --bc-text-muted: #6e6e6e;
+  --bc-text-active: #111111;
+  --bc-separator: rgba(0,0,0,0.2);
   background: var(--bc-bg);
   padding-block: 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 .bc-list {
   display: flex;
@@ -650,7 +650,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 }
 
 .cb-section {
-  --cb-bg: #000000;
+  --cb-bg: #ffffff;
   background: var(--cb-bg);
   padding-block: 0px;
   width: 100%;
@@ -659,7 +659,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   position: relative;
   width: auto;
   height: auto;
-  background: #111;
+  background: #f4f4f4;
   overflow: hidden;
   border-radius: 4px;
 }
@@ -680,9 +680,9 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 @media (max-width: 430px) { .cb-section { display: none; } }
 
 .ci-section {
-  background: #000000;
+  background: #ffffff;
   padding-block: 40px;
-  color: #ffffff;
+  color: #000000;
 }
 .ci-main-title {
   font-family: var(--ff-head);
@@ -736,7 +736,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   font-weight: 400;
   font-size: 14px;
   line-height: 1.2;
-  color: #ffffff;
+  color: #000000;
   margin: 0;
 }
 .ci-value.italic {
@@ -755,12 +755,12 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 }
 
 .work-section {
-  background: #000000;
+  background: #ffffff;
   padding-block: 40px;
 }
 .wrk-header {
   margin-bottom: 25px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   padding-bottom: 20px;
 }
 .wrk-label {
@@ -769,7 +769,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #ffffff;
+  color: #000000;
   margin: 0;
 }
 .wrk-grid {
@@ -823,7 +823,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 }
 
 .skeleton-bg {
-  background-color: #1a1a1a;
+  background-color: #eeeeee;
   width: 100%;
   height: 100%;
   min-height: 300px;

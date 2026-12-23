@@ -38,12 +38,12 @@ export default function FloatingBar() {
               : "opacity-0 translate-y-5 scale-90 pointer-events-none"
           }`}
         >
-          <div className="rounded-full bg-white/85 backdrop-blur-xl px-4 py-1.5 text-[11px] font-medium tracking-wide text-neutral-800 shadow-[0_8px_24px_rgba(0,0,0,0.12)] border border-white/60 select-none">
+          <div className="rounded-full bg-white/95 backdrop-blur-xl px-4 py-1.5 text-[11px] font-medium tracking-wide text-neutral-800 shadow-[0_8px_24px_rgba(0,0,0,0.12)] border border-black/10 select-none">
             Hey! lets connect.
           </div>
         </div>
 
-        <div className="pointer-events-auto w-full flex items-center justify-between rounded-[32px] bg-white/95 backdrop-blur-2xl px-2.5 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.18),0_1px_1px_rgba(255,255,255,0.8)_inset] border border-white/50">
+        <div className="pointer-events-auto w-full flex items-center justify-between rounded-[32px] bg-white/95 backdrop-blur-2xl px-2.5 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.18),0_1px_1px_rgba(255,255,255,0.8)_inset] border border-black/10">
           <div className="flex items-center gap-1 sm:gap-1.5 pl-1">
             <Link
               href="tel:+919172354728"

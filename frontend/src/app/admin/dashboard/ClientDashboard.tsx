@@ -252,7 +252,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
 
   return (
     <div style={{ backgroundColor: "var(--page-bg)", color: "var(--page-ink)" }} className="min-h-[100dvh] flex flex-col md:flex-row">
-      <aside className="w-full md:w-64 lg:w-72 border-r border-white/10 p-6 lg:p-10 flex flex-col">
+      <aside className="w-full md:w-64 lg:w-72 border-r border-black/10 p-6 lg:p-10 flex flex-col">
         <div className="mb-16">
           <img src="/assets/Logo-ICON.svg" alt="Maviimedia Logo" className="w-10 mb-6" />
           <p style={{ fontFamily: "var(--ff-body)", color: "var(--pp-muted)" }} className="text-[10px] font-bold uppercase tracking-[0.2em] mb-3">
@@ -267,24 +267,24 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
           <button 
             onClick={() => setActiveTab("manage")}
             style={{ fontFamily: "var(--ff-label)" }}
-            className={`text-left text-xs uppercase tracking-widest py-2 transition-colors ${activeTab === "manage" ? "text-white" : "text-white/40 hover:text-white/80"}`}
+            className={`text-left text-xs uppercase tracking-widest py-2 transition-colors ${activeTab === "manage" ? "text-black" : "text-black/40 hover:text-black/80"}`}
           >
             Manage Works
           </button>
           <button 
             onClick={resetForm}
             style={{ fontFamily: "var(--ff-label)" }}
-            className={`text-left text-xs uppercase tracking-widest py-2 transition-colors ${activeTab === "form" ? "text-white" : "text-white/40 hover:text-white/80"}`}
+            className={`text-left text-xs uppercase tracking-widest py-2 transition-colors ${activeTab === "form" ? "text-black" : "text-black/40 hover:text-black/80"}`}
           >
             Add New Work
           </button>
         </nav>
 
-        <div className="mt-auto pt-8 border-t border-white/10">
+        <div className="mt-auto pt-8 border-t border-black/10">
           <button 
             onClick={handleLogout}
             style={{ fontFamily: "var(--ff-label)" }}
-            className="text-left text-xs uppercase tracking-widest py-2 text-white/40 hover:text-[#c5151b] transition-colors w-full flex items-center gap-2"
+            className="text-left text-xs uppercase tracking-widest py-2 text-black/40 hover:text-[#c5151b] transition-colors w-full flex items-center gap-2"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -299,15 +299,15 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
         {(errorMsg || successMsg) && (
           <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl">
             {errorMsg && (
-              <div className="bg-red-900/90 border border-red-500 text-white px-6 py-4 rounded shadow-lg flex justify-between items-center mb-2">
+              <div className="bg-red-900/90 border border-red-500 text-black px-6 py-4 rounded shadow-lg flex justify-between items-center mb-2">
                 <p style={{ fontFamily: "var(--ff-body)" }} className="text-sm">{errorMsg}</p>
-                <button onClick={() => setErrorMsg(null)} className="text-white/70 hover:text-white">&times;</button>
+                <button onClick={() => setErrorMsg(null)} className="text-black/70 hover:text-black">&times;</button>
               </div>
             )}
             {successMsg && (
-              <div className="bg-emerald-900/90 border border-emerald-500 text-white px-6 py-4 rounded shadow-lg flex justify-between items-center mb-2">
+              <div className="bg-emerald-900/90 border border-emerald-500 text-black px-6 py-4 rounded shadow-lg flex justify-between items-center mb-2">
                 <p style={{ fontFamily: "var(--ff-body)" }} className="text-sm">{successMsg}</p>
-                <button onClick={() => setSuccessMsg(null)} className="text-white/70 hover:text-white">&times;</button>
+                <button onClick={() => setSuccessMsg(null)} className="text-black/70 hover:text-black">&times;</button>
               </div>
             )}
           </div>
@@ -332,8 +332,8 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                     <p className="ci-label">System Status</p>
                     <p style={{ fontFamily: "var(--ff-head)" }} className="text-3xl mt-1 flex items-center gap-3">
                       <span className="flex h-2 w-2 relative mb-1">
-                        <span className="animate-ping absolute inline-flex h-full w-full bg-white opacity-40"></span>
-                        <span className="relative inline-flex h-2 w-2 bg-white"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full bg-black opacity-40"></span>
+                        <span className="relative inline-flex h-2 w-2 bg-black"></span>
                       </span>
                       Active
                     </p>
@@ -351,7 +351,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   style={{ fontFamily: "var(--ff-body)" }}
-                  className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors"
+                  className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors"
                 />
               </div>
 
@@ -361,10 +361,10 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value)}
                   style={{ fontFamily: "var(--ff-body)" }}
-                  className="w-full py-3 bg-transparent border-b border-white/20 text-white focus:outline-none focus:border-white transition-colors appearance-none cursor-pointer rounded-none"
+                  className="w-full py-3 bg-transparent border-b border-black/20 text-black focus:outline-none focus:border-black transition-colors appearance-none cursor-pointer rounded-none"
                 >
                   {clientTypes.map(type => (
-                    <option key={type} value={type} className="bg-black text-white">{type}</option>
+                    <option key={type} value={type} className="bg-white text-black">{type}</option>
                   ))}
                 </select>
               </div>
@@ -375,11 +375,11 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as any)}
                   style={{ fontFamily: "var(--ff-body)" }}
-                  className="w-full py-3 bg-transparent border-b border-white/20 text-white focus:outline-none focus:border-white transition-colors appearance-none cursor-pointer rounded-none"
+                  className="w-full py-3 bg-transparent border-b border-black/20 text-black focus:outline-none focus:border-black transition-colors appearance-none cursor-pointer rounded-none"
                 >
-                  <option value="newest" className="bg-black text-white">Newest First</option>
-                  <option value="title-asc" className="bg-black text-white">Title (A-Z)</option>
-                  <option value="title-desc" className="bg-black text-white">Title (Z-A)</option>
+                  <option value="newest" className="bg-white text-black">Newest First</option>
+                  <option value="title-asc" className="bg-white text-black">Title (A-Z)</option>
+                  <option value="title-desc" className="bg-white text-black">Title (Z-A)</option>
                 </select>
               </div>
             </div>
@@ -387,18 +387,18 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
             <div className="wrk-grid">
               {filteredAndSortedWorks.map((work) => (
                 <div key={work.id} className="wrk-item group">
-                  <div className="wrk-visual bg-[#0a0a0a]">
+                  <div className="wrk-visual bg-[#f4f4f4]">
                     {work.thumbnailUrl || work.bannerUrl ? (
                       <img src={(work.thumbnailUrl || work.bannerUrl) as string} alt={work.title} />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-white/20 uppercase tracking-widest text-xs font-bold">No Cover</div>
+                      <div className="w-full h-full flex items-center justify-center text-black/20 uppercase tracking-widest text-xs font-bold">No Cover</div>
                     )}
                     <div className="wrk-overlay">
                       <span className="wrk-title">{work.title}</span>
                     </div>
                     <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                      <button onClick={() => handleEdit(work)} className="ci-pill hover:bg-white hover:text-black transition-colors cursor-pointer">Edit</button>
-                      <button onClick={() => handleDelete(work.id)} className="ci-pill bg-black hover:bg-red-600 border-white/20 transition-colors cursor-pointer">Delete</button>
+                      <button onClick={() => handleEdit(work)} className="ci-pill hover:bg-black hover:text-white transition-colors cursor-pointer">Edit</button>
+                      <button onClick={() => handleDelete(work.id)} className="ci-pill bg-black hover:bg-red-600 border-black/20 transition-colors cursor-pointer">Delete</button>
                     </div>
                   </div>
                   <div className="pt-5">
@@ -414,7 +414,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                   <button 
                     onClick={() => {setSearchQuery(''); setFilterType('All');}} 
                     style={{ fontFamily: "var(--ff-label)" }} 
-                    className="mt-4 text-[10px] uppercase tracking-widest text-white border-b border-white hover:text-[#c5151b] hover:border-[#c5151b] pb-1 transition-colors"
+                    className="mt-4 text-[10px] uppercase tracking-widest text-black border-b border-black hover:text-[#c5151b] hover:border-[#c5151b] pb-1 transition-colors"
                   >
                     Clear Filters
                   </button>
@@ -435,86 +435,86 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                 <div className="ci-group mb-0">
                   <label className="ci-label">Project Title</label>
-                  <input name="title" type="text" defaultValue={editingWork?.title} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" placeholder="e.g. Neon Horizon" />
+                  <input name="title" type="text" defaultValue={editingWork?.title} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Neon Horizon" />
                 </div>
                 <div className="ci-group mb-0">
                   <label className="ci-label">URL Slug</label>
-                  <input name="slug" type="text" defaultValue={editingWork?.slug} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" placeholder="e.g. neon-horizon" />
+                  <input name="slug" type="text" defaultValue={editingWork?.slug} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. neon-horizon" />
                 </div>
                 <div className="ci-group mb-0">
                   <label className="ci-label">Pill Text</label>
-                  <input name="pill" type="text" defaultValue={editingWork?.pill} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" placeholder="e.g. Case Study" />
+                  <input name="pill" type="text" defaultValue={editingWork?.pill} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Case Study" />
                 </div>
                 <div className="ci-group mb-0">
                   <label className="ci-label">Client Name</label>
-                  <input name="clientName" type="text" defaultValue={editingWork?.clientName} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" placeholder="e.g. Acme Corp" />
+                  <input name="clientName" type="text" defaultValue={editingWork?.clientName} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Acme Corp" />
                 </div>
                 <div className="ci-group mb-0 md:col-span-2">
                   <label className="ci-label">Client Type</label>
-                  <input name="clientType" type="text" defaultValue={editingWork?.clientType} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" placeholder="e.g. Tech Startup" />
+                  <input name="clientType" type="text" defaultValue={editingWork?.clientType} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Tech Startup" />
                 </div>
               </div>
 
               <div className="ci-group mb-0">
                 <label className="ci-label">Services Provided</label>
-                <input name="services" type="text" defaultValue={editingWork?.services} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" placeholder="e.g. Branding, UI/UX, Web Development" />
+                <input name="services" type="text" defaultValue={editingWork?.services} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Branding, UI/UX, Web Development" />
               </div>
 
               <div className="ci-group mb-0">
                 <label className="ci-label">The Brief</label>
-                <textarea name="brief" rows={3} defaultValue={editingWork?.brief} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors resize-none" placeholder="Describe the initial problem or request..."></textarea>
+                <textarea name="brief" rows={3} defaultValue={editingWork?.brief} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors resize-none" placeholder="Describe the initial problem or request..."></textarea>
               </div>
 
               <div className="ci-group mb-0">
                 <label className="ci-label">The Big Idea</label>
-                <textarea name="bigIdea" rows={3} defaultValue={editingWork?.bigIdea} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors resize-none" placeholder="Explain the creative approach and execution..."></textarea>
+                <textarea name="bigIdea" rows={3} defaultValue={editingWork?.bigIdea} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors resize-none" placeholder="Explain the creative approach and execution..."></textarea>
               </div>
 
               <div className="ci-group mb-0">
                 <label className="ci-label">The Result</label>
-                <textarea name="result" rows={3} defaultValue={editingWork?.result} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors resize-none" placeholder="Share the final impact and metrics..."></textarea>
+                <textarea name="result" rows={3} defaultValue={editingWork?.result} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors resize-none" placeholder="Share the final impact and metrics..."></textarea>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 pt-8 border-t border-white/10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 pt-8 border-t border-black/10">
                 <div className="ci-group mb-0">
                   <label className="ci-label">Thumbnail Image</label>
-                  <input type="file" accept="image/*" onChange={(e) => setThumbnailFile(e.target.files?.[0] || null)} style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent text-white file:mr-4 file:py-2 file:px-4 file:rounded-none file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-zinc-800 file:text-white hover:file:bg-zinc-700 transition-colors cursor-pointer" />
+                  <input type="file" accept="image/*" onChange={(e) => setThumbnailFile(e.target.files?.[0] || null)} style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent text-black file:mr-4 file:py-2 file:px-4 file:rounded-none file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-zinc-200 file:text-black hover:file:bg-zinc-700 transition-colors cursor-pointer" />
                   {thumbnailFile ? (
                     <p className="text-[10px] uppercase tracking-widest text-green-400 mt-2">New file: {thumbnailFile.name}</p>
                   ) : editingWork?.thumbnailUrl ? (
-                    <p className="text-[10px] uppercase tracking-widest text-white/50 mt-2">Active thumbnail present</p>
+                    <p className="text-[10px] uppercase tracking-widest text-black/50 mt-2">Active thumbnail present</p>
                   ) : null}
                 </div>
                 <div className="ci-group mb-0">
                   <label className="ci-label">Banner Image</label>
-                  <input type="file" accept="image/*" onChange={(e) => setBannerFile(e.target.files?.[0] || null)} style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent text-white file:mr-4 file:py-2 file:px-4 file:rounded-none file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-white file:text-black hover:file:bg-zinc-200 transition-colors cursor-pointer" />
+                  <input type="file" accept="image/*" onChange={(e) => setBannerFile(e.target.files?.[0] || null)} style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent text-black file:mr-4 file:py-2 file:px-4 file:rounded-none file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-black file:text-white hover:file:bg-zinc-700 transition-colors cursor-pointer" />
                   {bannerFile ? (
                     <p className="text-[10px] uppercase tracking-widest text-green-400 mt-2">New file: {bannerFile.name}</p>
                   ) : editingWork?.bannerUrl ? (
-                    <p className="text-[10px] uppercase tracking-widest text-white/50 mt-2">Active banner present</p>
+                    <p className="text-[10px] uppercase tracking-widest text-black/50 mt-2">Active banner present</p>
                   ) : null}
                 </div>
                 <div className="ci-group mb-0 md:col-span-2">
                   <label className="ci-label flex justify-between">
                     <span>Gallery Images</span>
-                    <span style={{ textTransform: "lowercase", letterSpacing: "normal" }} className="text-white/40">{galleryFiles.length} selected</span>
+                    <span style={{ textTransform: "lowercase", letterSpacing: "normal" }} className="text-black/40">{galleryFiles.length} selected</span>
                   </label>
                   <div 
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
-                    className={`relative w-full py-10 mt-2 border-2 border-dashed ${isDragging ? "border-white bg-white/5" : "border-white/20 bg-transparent"} transition-colors flex flex-col items-center justify-center text-center`}
+                    className={`relative w-full py-10 mt-2 border-2 border-dashed ${isDragging ? "border-black bg-black/5" : "border-black/20 bg-transparent"} transition-colors flex flex-col items-center justify-center text-center`}
                   >
                     <input type="file" accept="image/*" multiple onChange={handleGallerySelect} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-                    <span style={{ fontFamily: "var(--ff-body)" }} className="text-sm text-white/40">Drag & drop gallery files here or click to browse</span>
+                    <span style={{ fontFamily: "var(--ff-body)" }} className="text-sm text-black/40">Drag & drop gallery files here or click to browse</span>
                   </div>
 
                   {galleryFiles.length > 0 && (
                     <div className="mt-4 flex flex-col gap-2">
                       {galleryFiles.map((file, idx) => (
-                        <div key={`${file.name}-${idx}`} className="flex items-center justify-between py-2 border-b border-white/10">
-                          <span style={{ fontFamily: "var(--ff-body)" }} className="text-xs text-white/70 truncate">{file.name}</span>
-                          <button type="button" onClick={() => removeGalleryFile(idx)} className="text-white/40 hover:text-red-500 transition-colors">
+                        <div key={`${file.name}-${idx}`} className="flex items-center justify-between py-2 border-b border-black/10">
+                          <span style={{ fontFamily: "var(--ff-body)" }} className="text-xs text-black/70 truncate">{file.name}</span>
+                          <button type="button" onClick={() => removeGalleryFile(idx)} className="text-black/40 hover:text-red-500 transition-colors">
                             &times;
                           </button>
                         </div>
@@ -529,7 +529,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                   type="submit" 
                   disabled={isSubmitting}
                   style={{ fontFamily: "var(--ff-label)", backgroundColor: "var(--pp-card-red)", color: "var(--page-ink)" }}
-                  className="px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-white hover:text-black transition-colors disabled:opacity-50 flex items-center gap-3"
+                  className="px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-black hover:text-white transition-colors disabled:opacity-50 flex items-center gap-3"
                 >
                   {isSubmitting ? "Processing..." : (editingWork ? "Update Project" : "Publish Project")}
                 </button>
@@ -539,13 +539,13 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                     onClick={resetForm}
                     disabled={isSubmitting}
                     style={{ fontFamily: "var(--ff-label)" }}
-                    className="px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase text-white bg-transparent border border-white/20 hover:border-white transition-colors disabled:opacity-50"
+                    className="px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase text-black bg-transparent border border-black/20 hover:border-black transition-colors disabled:opacity-50"
                   >
                     Cancel
                   </button>
                 )}
                 {isSubmitting && loadingState && (
-                  <span style={{ fontFamily: "var(--ff-body)" }} className="text-xs text-white/50 animate-pulse ml-2">{loadingState}</span>
+                  <span style={{ fontFamily: "var(--ff-body)" }} className="text-xs text-black/50 animate-pulse ml-2">{loadingState}</span>
                 )}
               </div>
             </form>

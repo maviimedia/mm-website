@@ -17,7 +17,7 @@ export default function Header() {
 
           <div className="header__logo" aria-label="Maviimedia Logo">
             <img
-              className="header__logo-img spin"
+              className="header__logo-img spin brightness-0"
               src="/assets/MAVIIMEDIA.svg"
               alt="Maviimedia logo"
               width="84"
