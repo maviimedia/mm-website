@@ -6,7 +6,7 @@ export default async function Home() {
   const { data: allWorks } = await supabase
     .from("works")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("id", { ascending: false })
 
   return (
     <>

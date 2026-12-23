@@ -10,7 +10,7 @@ export async function fetchWorksPagination(page: number, limit: number = 8) {
     const { data, error } = await supabase
       .from("works")
       .select("id, title, slug, thumbnail_url, banner_url, client_name")
-      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
       .range(from, to);
 
     if (error) {
