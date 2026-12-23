@@ -44,10 +44,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="media" className="media border-t border-black/10 pt-16 lg:pt-24">
+      <section id="media" className="media border-t border-black/10 pt-10 lg:pt-14">
         <div className="mavii_wrap">
-          <div className="w-full text-center mb-12 lg:mb-16">
-            <h2 className="font-['ArizonaFlare'] pt-4 text-4xl sm:text-6xl lg:text-7xl font-light text-black tracking-tight uppercase">
+          <div className="w-full text-center mb-10 lg:mb-14">
+            <h2 className="font-['ArizonaFlare'] text-4xl sm:text-6xl lg:text-7xl font-light text-black tracking-tight uppercase">
               #ClientWorks
             </h2>
           </div>
