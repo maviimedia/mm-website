@@ -2,8 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { supabaseAdmin as supabase } from "../../../lib/supabaseAdmin";
+import { verifySession } from "../../../lib/session";
 
 export async function addWork(formData: FormData) {
+  const session = await verifySession();
+  if (!session) return { error: "Unauthorized" };
+
   try {
     const slug = formData.get("slug") as string;
     const title = formData.get("title") as string;
@@ -68,6 +72,9 @@ export async function addWork(formData: FormData) {
 }
 
 export async function updateWork(formData: FormData) {
+  const session = await verifySession();
+  if (!session) return { error: "Unauthorized" };
+
   try {
     const id = Number(formData.get("id"));
     
@@ -137,6 +144,9 @@ export async function updateWork(formData: FormData) {
 }
 
 export async function deleteWork(id: number) {
+  const session = await verifySession();
+  if (!session) return { error: "Unauthorized" };
+
   try {
     if (!id) {
       throw new Error("Invalid project ID provided for deletion");

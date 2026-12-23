@@ -1,9 +1,9 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { supabaseAdmin } from "../../lib/supabaseAdmin";
+import { createSession, destroySession } from "../../lib/session";
 
 export async function loginAdmin(formData: FormData) {
   const username = formData.get("username") as string;
@@ -39,13 +39,12 @@ export async function loginAdmin(formData: FormData) {
     return { error: "Invalid credentials" };
   }
 
-  const cookieStore = await cookies();
-  cookieStore.set("admin_session", admin.id.toString(), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    maxAge: 60 * 60 * 24,
-    path: "/",
-  });
+  await createSession(admin.id);
 
   redirect("/admin/dashboard");
+}
+
+export async function logoutAdmin() {
+  await destroySession();
+  redirect("/admin/login");
 }

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useMemo, useCallback } from "react";
 import { addWork, updateWork, deleteWork } from "./actions";
+import { logoutAdmin } from "../actions";
 import { supabase } from "../../../lib/supabase";
 
 interface Work {
@@ -246,8 +247,8 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
     formRef.current?.reset();
   };
 
-  const handleLogout = () => {
-    window.location.href = "/admin/login";
+  const handleLogout = async () => {
+    await logoutAdmin();
   };
 
   return (

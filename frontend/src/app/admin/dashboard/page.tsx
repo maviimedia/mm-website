@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
+import { verifySession } from "../../../lib/session";
 import ClientDashboard from "./ClientDashboard";
 
 interface WorkData {
@@ -17,6 +19,9 @@ interface WorkData {
 }
 
 export default async function DashboardPage() {
+  const session = await verifySession();
+  if (!session) redirect("/admin/login");
+
   let formattedWorks: WorkData[] = [];
   let errorMessage = null;
 
