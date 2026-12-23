@@ -47,7 +47,7 @@
 
   --pp-bg: #ffffff;            
   --pp-bg-elev: #f4f4f4;       
-  --pp-card-red: #c5151b;      
+  --pp-card-red: #0022FF;      
   --pp-text: #111111;         
   --pp-muted: #6e6e6e;        
   --pp-line: rgba(0, 0, 0, 0.35);
@@ -506,7 +506,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   --pp-bg: var(--page-bg, #0b1220);
   --pp-ink: var(--page-ink, #e5e7eb);
   --pp-muted: var(--page-muted, #9aa4b2);
-  --pp-accent: var(--brand, #c5151b);
+  --pp-accent: var(--brand, #0022FF);
   --pp-border: rgba(0,0,0,.12);
   background: var(--pp-bg);
   color: var(--pp-ink);
@@ -556,7 +556,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   font-family: var(--ff-body);
   text-decoration: none;
   font-size: 14px;
-  color: #c5151b;
+  color: #0022FF;
   border-bottom: 1px dashed rgba(0,0,0,.25);
 }
 .pp-toc a:hover { border-bottom-style: solid; }
@@ -707,7 +707,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   border: 1px solid #ffffff;
   border-radius: 100px;
   color: #ffffff;
-  background-color: #c5151b;
+  background-color: #0022FF;
   display: inline-flex;
   align-items: center;
   height: fit-content;
