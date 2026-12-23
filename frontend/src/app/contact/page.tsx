@@ -13,9 +13,9 @@ export default function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="mavii_wrap">
-        <h2 id="contact-title" className="contact__title">
+        <h1 id="contact-title" className="contact__title">
           CONTACT US
-        </h2>
+        </h1>
         <p className="contact__subtitle">
           We genuinely care about your business like it’s our own, and we work with you like a partner—not just a service provider.
           When you hire us, you can finally breathe—because your vision is in safe hands, and we’ll bring it to life together.
@@ -25,9 +25,9 @@ export default function Contact() {
           <div className="contact__block">
             <h3 className="contact__label">OFFICE</h3>
             <p className="contact__details">
-              MAVIIMEDIA (MUMBAI OFFICE)
+              MAVIIMEDIA (PUNE OFFICE)
               <br />
-              Goregaon (EAST), Mumbai
+              Sterling Centre, 506, Camp, Pune
               <br />
               <a className="contact__link" href="mailto:contact@maviimedia.com">
                 contact@maviimedia.com
@@ -51,11 +51,11 @@ export default function Contact() {
           <div className="contact__block">
             <h3 className="contact__label">PORTFOLIO</h3>
             <p className="contact__details">
-              <Link className="contact__link" href="https://www.maviimedia.com/works">
+              <Link className="contact__link" href="/works">
                 Website & Software
               </Link>
               <br />
-              <Link className="contact__link" href="https://www.maviimedia.com/works">
+              <Link className="contact__link" href="/works">
                 Video Editing
               </Link>
             </p>
@@ -115,7 +115,7 @@ export default function Contact() {
                 hidden={openFaq !== 2}
               >
                 <p>
-                  Our latest campaigns are published on our newsroom and Instagram. For press kits and hi-res assets, check the “Media Kit” section on the newsroom page.
+                  Our latest work is published on our Works page and Instagram.
                 </p>
               </div>
             </li>

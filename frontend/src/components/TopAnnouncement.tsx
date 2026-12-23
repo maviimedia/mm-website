@@ -28,7 +28,7 @@ export default function TopAnnouncement() {
 
       <Link
         href="https://calendly.com/maviimedia/15min"
-        className="flex h-full w-full items-center justify-center gap-2 px-4 text-[11px] font-semibold tracking-wider text-white select-none"
+        className="flex h-full w-full items-center justify-center gap-2 px-4 text-[11px] font-medium tracking-wider text-white select-none"
       >
         <span className="leading-none">BOOK APPOINTMENT / 15 MINUTES</span>
         <span className="inline-flex h-3.5 w-3.5 items-center justify-center overflow-hidden">

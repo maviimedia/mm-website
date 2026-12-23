@@ -55,9 +55,14 @@ export default function MediaGrid({ works }: { works: any[] }) {
               <span className="media__overlay-text">{work.title}</span>
             </span>
 
-            <span className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black shadow-[0_4px_16px_rgba(0,0,0,0.12)] transition-transform duration-200 group-hover:scale-105 active:scale-95">
-              <span>Open</span>
-              <ArrowUpRight size={13} strokeWidth={2.2} />
+            <span className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-black shadow-[0_4px_16px_rgba(0,0,0,0.12)] transition-transform duration-200 group-hover:scale-105 active:scale-95">
+                <span>Open</span>
+                <ArrowUpRight size={13} strokeWidth={2.2} />
+              </span>
+              <span className="inline-flex max-w-[55vw] items-center truncate rounded-full bg-black px-3.5 py-1.5 text-xs font-medium text-white sm:hidden">
+                {work.title}
+              </span>
             </span>
           </Link>
         </figure>

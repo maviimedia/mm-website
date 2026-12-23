@@ -17,7 +17,14 @@ export default function PopupForm() {
     email: "",
   });
 
+  const closePopup = () => {
+    sessionStorage.setItem("popup-closed", "true");
+    setIsOpen(false);
+  };
+
   useEffect(() => {
+    if (sessionStorage.getItem("popup-closed")) return;
+
     let ticking = false;
 
     const handleScroll = () => {
@@ -52,6 +59,10 @@ export default function PopupForm() {
       e.preventDefault();
     };
 
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePopup();
+    };
+
     const originalBodyOverflow = document.body.style.overflow;
     const originalHtmlOverflow = document.documentElement.style.overflow;
 
@@ -60,12 +71,14 @@ export default function PopupForm() {
 
     window.addEventListener("wheel", preventScroll, { passive: false });
     window.addEventListener("touchmove", preventScroll, { passive: false });
+    window.addEventListener("keydown", handleEscape);
 
     return () => {
       document.body.style.overflow = originalBodyOverflow;
       document.documentElement.style.overflow = originalHtmlOverflow;
       window.removeEventListener("wheel", preventScroll);
       window.removeEventListener("touchmove", preventScroll);
+      window.removeEventListener("keydown", handleEscape);
     };
   }, [isOpen]);
 
@@ -87,16 +100,22 @@ export default function PopupForm() {
     setSubmitted(true);
     setSubmitting(false);
     setTimeout(() => {
-      setIsOpen(false);
+      closePopup();
     }, 2000);
   };
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 p-4 will-change-transform">
-      <div className="modal-scrollable relative w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-8 text-[#111111] shadow-2xl">
+    <div
+      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 p-4 will-change-transform"
+      onClick={closePopup}
+    >
+      <div
+        className="modal-scrollable relative w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-8 text-[#111111] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
-          onClick={() => setIsOpen(false)}
+          onClick={closePopup}
           className="absolute right-5 top-5 text-neutral-500 hover:text-black transition-colors cursor-pointer"
           aria-label="Close modal"
         >
@@ -131,10 +150,10 @@ export default function PopupForm() {
                 <option value="" disabled className="text-neutral-400">
                   SELECT PROJECT TYPE
                 </option>
-                <option value="Branding" className="text-black">Branding</option>
-                <option value="Identity" className="text-black">Identity</option>
+                <option value="New Business" className="text-black">New Business</option>
                 <option value="Website" className="text-black">Website</option>
-                <option value="Product" className="text-black">Product</option>
+                <option value="Software" className="text-black">Software</option>
+                <option value="Branding" className="text-black">Branding</option>
               </select>
             </div>
 
@@ -144,9 +163,10 @@ export default function PopupForm() {
                   type="text"
                   required
                   placeholder="NAME"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-transparent border-b border-neutral-400 py-1.5 text-xs tracking-wider uppercase text-neutral-800 placeholder:text-neutral-400 focus:border-black focus:outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-neutral-400 py-1.5 text-xs tracking-wider text-neutral-800 placeholder:text-neutral-400 focus:border-black focus:outline-none transition-colors"
                 />
               </div>
               <div>
@@ -154,9 +174,10 @@ export default function PopupForm() {
                   type="tel"
                   required
                   placeholder="PHONE NUMBER"
+                  autoComplete="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full bg-transparent border-b border-neutral-400 py-1.5 text-xs tracking-wider uppercase text-neutral-800 placeholder:text-neutral-400 focus:border-black focus:outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-neutral-400 py-1.5 text-xs tracking-wider text-neutral-800 placeholder:text-neutral-400 focus:border-black focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -165,9 +186,10 @@ export default function PopupForm() {
               <input
                 type="email"
                 placeholder="EMAIL (OPTIONAL)"
+                autoComplete="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-transparent border-b border-neutral-400 py-1.5 text-xs tracking-wider uppercase text-neutral-800 placeholder:text-neutral-400 focus:border-black focus:outline-none transition-colors"
+                className="w-full bg-transparent border-b border-neutral-400 py-1.5 text-xs tracking-wider text-neutral-800 placeholder:text-neutral-400 focus:border-black focus:outline-none transition-colors"
               />
             </div>
 
@@ -179,7 +201,7 @@ export default function PopupForm() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-full border border-black px-8 py-2 text-xs font-base tracking-widest uppercase text-black hover:bg-black hover:text-white transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="rounded-full border border-black px-8 py-2 text-xs font-medium tracking-widest uppercase text-black hover:bg-black hover:text-white transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? "Booking..." : "Book Now"}
               </button>

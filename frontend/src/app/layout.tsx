@@ -3,7 +3,6 @@ import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import TopAnnouncement from "../components/TopAnnouncement";
-import MobileFloatingBar from "@/components/MobileFloatingBar";
 import FloatingBar from "@/components/FloatingBar";
 import PopupForm from "@/components/PopupForm";
 

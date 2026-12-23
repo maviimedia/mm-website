@@ -80,6 +80,9 @@ export default function InfiniteWorkList({ initialWorks }: { initialWorks: any[]
                   <div className="wrk-overlay">
                     <span className="wrk-title">{work.title}</span>
                   </div>
+                  <span className="absolute bottom-3 left-3 z-10 inline-flex max-w-[70vw] items-center truncate rounded-full bg-black px-3.5 py-1.5 text-xs font-medium text-white sm:hidden">
+                    {work.title}
+                  </span>
                 </div>
               </Link>
             </div>

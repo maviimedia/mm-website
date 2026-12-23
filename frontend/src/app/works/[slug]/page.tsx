@@ -80,7 +80,7 @@ export default async function WorkPage({ params }: PageProps) {
         <div className="mavii_wrap">
           <header className="ci-header">
             <div className="ci-title-wrapper">
-              <h2 className="ci-main-title">{work.title}</h2>
+              <h1 className="ci-main-title">{work.title}</h1>
               <span className="ci-pill">{work.pill}</span>
             </div>
           </header>

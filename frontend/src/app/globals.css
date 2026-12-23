@@ -391,7 +391,7 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
   --contact-gap-lg: 56px;
   --contact-gap-md: 28px;
   --contact-gap-sm: 12px;
-  padding: 72px 48px 80px;
+  padding: 72px 24px 80px;
   background: var(--contact-bg);
   color: var(--contact-text);
 }
@@ -755,7 +755,11 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 
 .work-section {
   background: #ffffff;
-  padding-block: 40px;
+  padding: 40px 24px;
+}
+@media (min-width: 1024px) {
+  .contact { padding-inline: 40px; }
+  .work-section { padding-inline: 40px; }
 }
 .wrk-header {
   margin-bottom: 25px;
@@ -812,8 +816,9 @@ strong, b, .btn, .eyebrow, .label { font-family: var(--ff-label); font-weight: 7
 .wrk-visual:hover img { transform: scale(1.05); }
 .wrk-visual:hover .wrk-overlay { opacity: 1; }
 .wrk-visual:hover .wrk-title { transform: translateY(0); }
+
 @media (max-width: 768px) {
-  .work-section { padding-block: 15px; padding-inline: 16px; }
+  .work-section { padding-block: 15px; }
   .wrk-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 

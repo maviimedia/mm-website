@@ -7,7 +7,7 @@ export default function Privacy() {
         <header className="pp-hero">
           <h1 id="pp-title" className="pp-title">Privacy Policy</h1>
           <p className="pp-lead">
-            Maviimedia is a Mumbai- and Pune-based branding & product studio serving clients worldwide,
+            Maviimedia is a Pune-based studio building businesses from ideas through technology, serving clients worldwide,
             fusing strategy, design, and engineering to deliver modern websites, custom software and SaaS,
             AI-powered applications, and end-to-end product design. We move from brief to launch with speed
             and rigor, building experiences that are beautiful, reliable, and measurable.
@@ -40,7 +40,7 @@ export default function Privacy() {
         <section id="who-we-are" className="pp-section">
           <h2>1) Who We Are</h2>
           <p>
-            “Maviimedia” (“we”, “us”, “our”) is a design & engineering studio headquartered in Mumbai and Pune, India.
+            “Maviimedia” (“we”, “us”, “our”) is a design & engineering studio headquartered in Camp, Pune, India.
             We partner with founders, marketing teams, and product leaders to plan, design, build, and grow digital
             experiences. For website visitors and prospects, we typically act as a <em>data controller</em>; for client
             projects, we may operate as a <em>processor</em> under a services agreement or data processing addendum (“DPA”).
@@ -216,11 +216,9 @@ export default function Privacy() {
           <h2>15) Contact</h2>
           <p>
             Questions, requests, or complaints? Email us at{" "}
-            <a href="mailto:support@maviimedia.com">support@maviimedia.com</a>
-            {" "}or write to our India office (Mumbai/Pune). EU/UK residents may also contact their local supervisory authority.
-            For India DPDP, you may contact our Grievance Officer (details to be published here if required).
+            <a href="mailto:shahid@maviimedia.com">shahid@maviimedia.com</a>
+            {" "}or write to our India office (Sterling Centre, 506, Camp, Pune). EU/UK residents may also contact their local supervisory authority.
           </p>
-          <p className="pp-note">If we appoint a Data Protection Officer (DPO) or EU/UK representative, we will add those details here.</p>
         </section>
 
         <p className="pp-disclaimer">

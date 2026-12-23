@@ -13,9 +13,9 @@ export default async function Home() {
       <section className="py-20 px-6 lg:px-10 text-black">
         <div className="mavii_wrap flex flex-col lg:flex-row gap-12 lg:gap-24">
           <div className="w-full lg:w-1/2 flex flex-col items-start">
-            <p className="font-['ArizonaFlare'] text-xl md:text-3xl lg:text-3xl leading-none font-light">
+            <h1 className="font-['ArizonaFlare'] text-xl md:text-3xl lg:text-3xl leading-none font-light">
               Hello, we work as your true partner to build your brand, websites, and software with clear communication and on-time delivery.
-            </p>
+            </h1>
 
             <div className="mt-8 md:mt-10">
               <Link

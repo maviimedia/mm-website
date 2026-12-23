@@ -63,7 +63,7 @@ export default function FloatingBar() {
               href="/works"
               className="flex items-center justify-center h-9 px-3.5 rounded-full bg-black/[0.06] hover:bg-black/[0.1] active:scale-95 transition-all duration-200 cursor-pointer"
             >
-              <span className="text-[11px] font-semibold tracking-wider text-neutral-900 uppercase">
+              <span className="text-[11px] font-medium tracking-wider text-neutral-900 uppercase">
                 Portfolio
               </span>
             </Link>
