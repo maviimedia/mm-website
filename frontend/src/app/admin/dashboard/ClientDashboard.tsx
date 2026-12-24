@@ -1,40 +1,20 @@
 "use client";
 
-import { useState, useRef, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { addWork, updateWork, deleteWork } from "./actions";
 import { logoutAdmin } from "../actions";
-import { supabase } from "../../../lib/supabase";
-
-interface Work {
-  id: number;
-  slug: string;
-  title: string;
-  clientName: string;
-  clientType: string;
-  services: string;
-  brief: string;
-  bigIdea: string;
-  result: string;
-  bannerUrl: string | null;
-  thumbnailUrl: string | null;
-  pill: string;
-}
-
-async function uploadFileClientSide(file: File) {
-  if (!file || file.size === 0) return null;
-  
-  const fileExt = file.name.split('.').pop();
-  const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
-  
-  const { error } = await supabase.storage.from('portfolio-media').upload(fileName, file);
-  
-  if (error) {
-    throw new Error(error.message);
-  }
-  
-  const { data } = supabase.storage.from('portfolio-media').getPublicUrl(fileName);
-  return data.publicUrl;
-}
+import { WorkForm } from "./WorkForm";
+import {
+  emptyForm,
+  formFromWork,
+  hasText,
+  normalizeSocial,
+  normalizeUrl,
+  parseBrandingAssets,
+  slugify,
+  uploadFileClientSide,
+} from "./formUtils";
+import type { FormState, MediaItem, Work } from "./types";
 
 export default function ClientDashboard({ initialWorks, fetchError }: { initialWorks: Work[], fetchError?: string | null }) {
   const [activeTab, setActiveTab] = useState<"manage" | "form">("manage");
@@ -47,12 +27,20 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
   const [sortOrder, setSortOrder] = useState<"newest" | "title-asc" | "title-desc">("newest");
   const [filterType, setFilterType] = useState("All");
 
+  const [form, setForm] = useState<FormState>(emptyForm);
+  const [initialForm, setInitialForm] = useState<FormState>(emptyForm);
+  const [slugTouched, setSlugTouched] = useState(false);
+
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
   const [bannerFile, setBannerFile] = useState<File | null>(null);
-  const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
-  const [isDragging, setIsDragging] = useState(false);
-
-  const formRef = useRef<HTMLFormElement>(null);
+  const [galleryItems, setGalleryItems] = useState<MediaItem[]>([]);
+  const [brandLogoFile, setBrandLogoFile] = useState<File | null>(null);
+  const [clientPhotoFile, setClientPhotoFile] = useState<File | null>(null);
+  const [websitePreviewFile, setWebsitePreviewFile] = useState<File | null>(null);
+  const [productVideoFile, setProductVideoFile] = useState<File | null>(null);
+  const [brandingItems, setBrandingItems] = useState<MediaItem[]>([]);
+  const [clearedFields, setClearedFields] = useState<string[]>([]);
+  const [draggingTarget, setDraggingTarget] = useState<"gallery" | "branding" | null>(null);
 
   const clientTypes = useMemo(() => {
     const types = new Set(initialWorks.map(w => w.clientType));
@@ -87,59 +75,219 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
     setSuccessMsg(null);
   };
 
-  const handleDragOver = useCallback((e: React.DragEvent) => {
+  const resetFormFiles = useCallback((work?: Work | null) => {
+    setThumbnailFile(null);
+    setBannerFile(null);
+    setGalleryItems((work?.gallery || []).map((media) => ({
+      key: `existing-${media.id}`,
+      existingId: media.id,
+      url: media.url,
+      name: media.name,
+    })));
+    setBrandLogoFile(null);
+    setClientPhotoFile(null);
+    setWebsitePreviewFile(null);
+    setProductVideoFile(null);
+    setBrandingItems(parseBrandingAssets(work?.brandingAssets).map((asset, index) => ({
+      key: `branding-existing-${index}-${asset.url}`,
+      url: asset.url,
+      name: asset.name,
+    })));
+    setClearedFields([]);
+  }, []);
+
+  const initForm = useCallback((work: Work | null) => {
+    const next = work ? formFromWork(work) : emptyForm;
+    setForm(next);
+    setInitialForm(next);
+    setSlugTouched(Boolean(work));
+    resetFormFiles(work);
+  }, [resetFormFiles]);
+
+  useEffect(() => {
+    initForm(editingWork);
+  }, [editingWork, initForm]);
+
+  const updateField = (field: keyof FormState, value: string) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  const toggleClearedField = (field: string, cleared: boolean) => {
+    setClearedFields(prev => cleared ? Array.from(new Set([...prev, field])) : prev.filter(item => item !== field));
+  };
+  const isCleared = (field: string) => clearedFields.includes(field);
+
+  const toggleMediaRemoved = (setter: React.Dispatch<React.SetStateAction<MediaItem[]>>) => (key: string) => {
+    setter(prev => prev.flatMap(item => {
+      if (item.key !== key) return [item];
+      if (!item.existingId && !item.url) return [];
+      return [{ ...item, removed: !item.removed }];
+    }));
+  };
+  const moveMediaItem = (setter: React.Dispatch<React.SetStateAction<MediaItem[]>>) => (key: string, direction: -1 | 1) => {
+    setter(prev => {
+      const index = prev.findIndex(item => item.key === key);
+      const target = index + direction;
+      if (index < 0 || target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  };
+  const appendMediaFiles = (setter: React.Dispatch<React.SetStateAction<MediaItem[]>>, files: File[]) => {
+    setter(prev => [...prev, ...files.map((file, index) => ({
+      key: `new-${Date.now()}-${index}-${file.name}`,
+      name: file.name,
+      file,
+    }))]);
+  };
+
+  const handleTitleChange = (value: string) => {
+    setForm(prev => ({
+      ...prev,
+      title: value,
+      slug: slugTouched ? prev.slug : slugify(value),
+    }));
+  };
+
+  const handleSlugChange = (value: string) => {
+    setSlugTouched(true);
+    updateField("slug", value);
+  };
+
+  const normalizeFieldOnBlur = (field: keyof FormState, normalized: string) => {
+    setForm(prev => (prev[field] === normalized ? prev : { ...prev, [field]: normalized }));
+  };
+
+  const isDirty =
+    JSON.stringify(form) !== JSON.stringify(initialForm) ||
+    Boolean(
+      thumbnailFile ||
+      bannerFile ||
+      galleryItems.some(item => item.file || item.removed) ||
+      galleryItems.map(item => item.key).join(",") !== (editingWork?.gallery || []).map(media => `existing-${media.id}`).join(",") ||
+      clearedFields.length > 0 ||
+      brandLogoFile ||
+      clientPhotoFile ||
+      websitePreviewFile ||
+      productVideoFile ||
+      brandingItems.some(item => item.file || item.removed) ||
+      brandingItems.map(item => item.key).join(",") !== parseBrandingAssets(editingWork?.brandingAssets).map((asset, index) => `branding-existing-${index}-${asset.url}`).join(",")
+    );
+
+
+  const projectInfoChecks = [
+    hasText(form.title),
+    hasText(form.pill),
+    Boolean(brandLogoFile || (editingWork?.brandLogoUrl && !isCleared("brandLogoUrl"))),
+    hasText(form.clientName),
+    hasText(form.clientType),
+    hasText(form.services),
+    hasText(form.brief),
+    hasText(form.bigIdea),
+    hasText(form.result),
+    hasText(form.websiteUrl),
+    [form.socialInstagram, form.socialFacebook, form.socialLinkedin].some(hasText),
+    Boolean(clientPhotoFile || (editingWork?.clientPhotoUrl && !isCleared("clientPhotoUrl"))),
+    hasText(form.clientReview),
+    hasText(form.reviewName),
+    hasText(form.reviewDesignation),
+    [form.clientSocialInstagram, form.clientSocialLinkedin].some(hasText),
+  ];
+  const websitePreviewChecks = [Boolean(websitePreviewFile || (editingWork?.websitePreviewUrl && !isCleared("websitePreviewUrl")))];
+  const productChecks = [
+    Boolean(bannerFile || (editingWork?.bannerUrl && !isCleared("bannerUrl"))),
+    galleryItems.some(item => !item.removed),
+    Boolean(productVideoFile || hasText(form.productVideoUrlText)),
+    hasText(form.productInfo),
+  ];
+  const brandingChecks = [brandingItems.some(item => !item.removed)];
+  const licenseChecks = [hasText(form.licenseAgreement)];
+  const sectionChecks = [projectInfoChecks, websitePreviewChecks, productChecks, brandingChecks, licenseChecks];
+  const completeSections = sectionChecks.filter(checks => checks.every(Boolean)).length;
+
+  const handleDragOver = useCallback((target: "gallery" | "branding") => (e: React.DragEvent) => {
     e.preventDefault();
-    setIsDragging(true);
+    setDraggingTarget(target);
   }, []);
 
   const handleDragLeave = useCallback((e: React.DragEvent) => {
     e.preventDefault();
-    setIsDragging(false);
+    setDraggingTarget(null);
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
+  const handleDrop = useCallback((target: "gallery" | "branding") => (e: React.DragEvent) => {
     e.preventDefault();
-    setIsDragging(false);
-    
+    setDraggingTarget(null);
+
     const files = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
     if (files.length > 0) {
-      setGalleryFiles(prev => [...prev, ...files]);
+      if (target === "gallery") {
+        appendMediaFiles(setGalleryItems, files);
+      } else {
+        appendMediaFiles(setBrandingItems, files);
+      }
     }
   }, []);
 
   const handleGallerySelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const files = Array.from(e.target.files);
-      setGalleryFiles(prev => [...prev, ...files]);
-    }
+    if (e.target.files) appendMediaFiles(setGalleryItems, Array.from(e.target.files));
+    e.target.value = "";
   };
 
-  const removeGalleryFile = (indexToRemove: number) => {
-    setGalleryFiles(prev => prev.filter((_, index) => index !== indexToRemove));
-  };
-
-  const resetFormFiles = () => {
-    setThumbnailFile(null);
-    setBannerFile(null);
-    setGalleryFiles([]);
+  const handleBrandingSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) appendMediaFiles(setBrandingItems, Array.from(e.target.files));
+    e.target.value = "";
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting) return;
-    
+
+    const normalizedForm: FormState = {
+      ...form,
+      slug: slugify(form.slug),
+      websiteUrl: normalizeUrl(form.websiteUrl),
+      socialInstagram: normalizeSocial(form.socialInstagram, "instagram"),
+      socialFacebook: normalizeSocial(form.socialFacebook, "facebook"),
+      socialLinkedin: normalizeSocial(form.socialLinkedin, "linkedin"),
+      clientSocialInstagram: normalizeSocial(form.clientSocialInstagram, "instagram"),
+      clientSocialLinkedin: normalizeSocial(form.clientSocialLinkedin, "linkedin"),
+      productVideoUrlText: normalizeUrl(form.productVideoUrlText),
+    };
+    setForm(normalizedForm);
+
     setIsSubmitting(true);
     setLoadingState("Initializing...");
     clearMessages();
     const rawFormData = new FormData(e.currentTarget);
 
+    if (editingWork && isCleared("thumbnailUrl") && !thumbnailFile) {
+      setErrorMsg("Thumbnail image is required. Upload a replacement or restore the current image.");
+      setIsSubmitting(false);
+      setLoadingState("");
+      return;
+    }
+    if (editingWork && isCleared("bannerUrl") && !bannerFile) {
+      setErrorMsg("Banner image is required. Upload a replacement or restore the current image.");
+      setIsSubmitting(false);
+      setLoadingState("");
+      return;
+    }
+
     try {
       const processedData = new FormData();
       const textFields = ["title", "slug", "pill", "clientName", "clientType", "services", "brief", "bigIdea", "result"];
-      
+
       textFields.forEach(field => {
-        const val = rawFormData.get(field);
+        const val = field === "slug" ? normalizedForm.slug : rawFormData.get(field);
         if (val) processedData.append(field, val as string);
+      });
+
+      const newTextFields = ["websiteUrl", "socialInstagram", "socialFacebook", "socialLinkedin", "clientReview", "reviewName", "reviewDesignation", "clientSocialInstagram", "clientSocialLinkedin", "productInfo", "licenseAgreement"];
+      newTextFields.forEach(field => {
+        const val = normalizedForm[field as keyof FormState];
+        processedData.append(field, val ? val : "");
       });
 
       if (editingWork) {
@@ -156,6 +304,8 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
         }
       } else if (!editingWork) {
         throw new Error("Thumbnail image is required");
+      } else if (isCleared("thumbnailUrl")) {
+        processedData.append("removeThumbnail", "true");
       }
 
       if (bannerFile) {
@@ -168,27 +318,82 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
         }
       } else if (!editingWork) {
         throw new Error("Banner image is required");
+      } else if (isCleared("bannerUrl")) {
+        processedData.append("removeBanner", "true");
       }
 
-      if (galleryFiles.length > 0) {
-        const uploadedGallery = [];
-        for (let i = 0; i < galleryFiles.length; i++) {
-          const file = galleryFiles[i];
-          setLoadingState(`Uploading gallery item ${i + 1} of ${galleryFiles.length}...`);
-          try {
-            const url = await uploadFileClientSide(file);
-            if (url) {
-              uploadedGallery.push({ url, name: file.name });
+      {
+        const finalGallery: Array<{ kind: "existing"; id: number } | { kind: "new"; url: string; name: string }> = [];
+        const activeGallery = galleryItems.filter(item => !item.removed);
+        for (let i = 0; i < activeGallery.length; i++) {
+          const item = activeGallery[i];
+          if (item.existingId) {
+            finalGallery.push({ kind: "existing", id: item.existingId });
+          } else if (item.file) {
+            setLoadingState(`Uploading gallery item ${i + 1} of ${activeGallery.length}...`);
+            try {
+              const url = await uploadFileClientSide(item.file);
+              if (url) finalGallery.push({ kind: "new", url, name: item.file.name });
+            } catch (err: any) {
+              throw new Error(`Gallery upload failed on file "${item.file.name}": ${err.message}`);
             }
-          } catch (err: any) {
-            throw new Error(`Gallery upload failed on file "${file.name}": ${err.message}`);
           }
         }
-        processedData.append("galleryData", JSON.stringify(uploadedGallery));
+        if (editingWork) {
+          processedData.append("galleryFinal", JSON.stringify(finalGallery));
+        } else {
+          processedData.append("galleryData", JSON.stringify(finalGallery.filter(item => item.kind === "new")));
+        }
+      }
+
+      const singleUploads: Array<[File | null, string, string, string | null | undefined]> = [
+        [brandLogoFile, "brandLogoUrl", "brand logo", editingWork?.brandLogoUrl],
+        [clientPhotoFile, "clientPhotoUrl", "client photo", editingWork?.clientPhotoUrl],
+        [websitePreviewFile, "websitePreviewUrl", "website preview", editingWork?.websitePreviewUrl],
+        [productVideoFile, "productVideoUrl", "product video", null],
+      ];
+      for (const [file, field, label, existing] of singleUploads) {
+        if (file) {
+          setLoadingState(`Uploading ${label}...`);
+          try {
+            const url = await uploadFileClientSide(file);
+            if (url) processedData.append(field, url);
+          } catch (err: any) {
+            throw new Error(`${label} upload failed: ${err.message}`);
+          }
+        } else if (existing && !isCleared(field)) {
+          processedData.append(field, existing);
+        } else {
+          processedData.append(field, "");
+        }
+      }
+
+      if (!productVideoFile) {
+        processedData.append("productVideoUrl", normalizedForm.productVideoUrlText ? normalizedForm.productVideoUrlText : "");
+      }
+
+      {
+        const finalBranding: Array<{ url: string; name: string }> = [];
+        const activeBranding = brandingItems.filter(item => !item.removed);
+        for (let i = 0; i < activeBranding.length; i++) {
+          const item = activeBranding[i];
+          if (item.url) {
+            finalBranding.push({ url: item.url, name: item.name });
+          } else if (item.file) {
+            setLoadingState(`Uploading branding asset ${i + 1} of ${activeBranding.length}...`);
+            try {
+              const url = await uploadFileClientSide(item.file);
+              if (url) finalBranding.push({ url, name: item.file.name });
+            } catch (err: any) {
+              throw new Error(`Branding asset upload failed on file "${item.file.name}": ${err.message}`);
+            }
+          }
+        }
+        processedData.append("brandingAssets", finalBranding.length > 0 ? JSON.stringify(finalBranding) : "");
       }
 
       setLoadingState("Publishing...");
-      
+
       let result;
       try {
         if (editingWork) {
@@ -207,8 +412,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
       setSuccessMsg(editingWork ? "Project successfully updated!" : "Project successfully published!");
       setActiveTab("manage");
       setEditingWork(null);
-      resetFormFiles();
-      formRef.current?.reset();
+      initForm(null);
     } catch (error) {
       console.error("Submission Error:", error);
       setErrorMsg(error instanceof Error ? error.message : "Failed to process work");
@@ -219,8 +423,9 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
   };
 
   const handleEdit = (work: Work) => {
+    clearMessages();
     setEditingWork(work);
-    resetFormFiles();
+    initForm(work);
     setActiveTab("form");
   };
 
@@ -242,9 +447,15 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
   const resetForm = () => {
     clearMessages();
     setEditingWork(null);
-    resetFormFiles();
+    initForm(null);
     setActiveTab("form");
-    formRef.current?.reset();
+  };
+
+  const handleCancel = () => {
+    clearMessages();
+    setEditingWork(null);
+    initForm(null);
+    setActiveTab("manage");
   };
 
   const handleLogout = async () => {
@@ -263,16 +474,16 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
             Centralized command center for managing digital assets, client works, and studio publications.
           </p>
         </div>
-        
+
         <nav className="flex flex-col gap-4 flex-1">
-          <button 
+          <button
             onClick={() => setActiveTab("manage")}
             style={{ fontFamily: "var(--ff-label)" }}
             className={`text-left text-xs uppercase tracking-widest py-2 transition-colors ${activeTab === "manage" ? "text-black" : "text-black/40 hover:text-black/80"}`}
           >
             Manage Works
           </button>
-          <button 
+          <button
             onClick={resetForm}
             style={{ fontFamily: "var(--ff-label)" }}
             className={`text-left text-xs uppercase tracking-widest py-2 transition-colors ${activeTab === "form" ? "text-black" : "text-black/40 hover:text-black/80"}`}
@@ -282,7 +493,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
         </nav>
 
         <div className="mt-auto pt-8 border-t border-black/10">
-          <button 
+          <button
             onClick={handleLogout}
             style={{ fontFamily: "var(--ff-label)" }}
             className="text-left text-xs uppercase tracking-widest py-2 text-black/40 hover:text-[#c5151b] transition-colors w-full flex items-center gap-2"
@@ -296,7 +507,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
       </aside>
 
       <main className="flex-1 p-6 md:p-10 lg:p-16 overflow-y-auto relative">
-        
+
         {(errorMsg || successMsg) && (
           <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl">
             {errorMsg && (
@@ -316,7 +527,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
 
         {activeTab === "manage" && (
           <div className="max-w-[1440px] mx-auto">
-            
+
             <div className="wrk-header flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
               <div>
                 <h1 style={{ fontFamily: "var(--ff-head)" }} className="text-4xl lg:text-5xl mb-8">Studio Overview</h1>
@@ -346,9 +557,9 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
             <div className="flex flex-col md:flex-row items-end gap-6 mb-12">
               <div className="w-full md:w-96 ci-group mb-0">
                 <label className="ci-label">Search</label>
-                <input 
-                  type="text" 
-                  placeholder="Search works or clients..." 
+                <input
+                  type="text"
+                  placeholder="Search works or clients..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   style={{ fontFamily: "var(--ff-body)" }}
@@ -358,7 +569,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
 
               <div className="w-full md:w-64 ci-group mb-0">
                 <label className="ci-label">Filter Client</label>
-                <select 
+                <select
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value)}
                   style={{ fontFamily: "var(--ff-body)" }}
@@ -372,7 +583,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
 
               <div className="w-full md:w-64 ci-group mb-0">
                 <label className="ci-label">Sort By</label>
-                <select 
+                <select
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as any)}
                   style={{ fontFamily: "var(--ff-body)" }}
@@ -384,7 +595,7 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                 </select>
               </div>
             </div>
-            
+
             <div className="wrk-grid">
               {filteredAndSortedWorks.map((work) => (
                 <div key={work.id} className="wrk-item group">
@@ -408,13 +619,13 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
                   </div>
                 </div>
               ))}
-              
+
               {filteredAndSortedWorks.length === 0 && (
                 <div className="col-span-full py-20 flex flex-col items-center justify-center text-center">
                   <p style={{ fontFamily: "var(--ff-body)", color: "var(--pp-muted)" }} className="text-sm uppercase tracking-widest">No works match your current filters.</p>
-                  <button 
-                    onClick={() => {setSearchQuery(''); setFilterType('All');}} 
-                    style={{ fontFamily: "var(--ff-label)" }} 
+                  <button
+                    onClick={() => {setSearchQuery(''); setFilterType('All');}}
+                    style={{ fontFamily: "var(--ff-label)" }}
                     className="mt-4 text-[10px] uppercase tracking-widest text-black border-b border-black hover:text-[#c5151b] hover:border-[#c5151b] pb-1 transition-colors"
                   >
                     Clear Filters
@@ -426,131 +637,52 @@ export default function ClientDashboard({ initialWorks, fetchError }: { initialW
         )}
 
         {activeTab === "form" && (
-          <div className="max-w-4xl">
-            <div className="wrk-header mb-12">
-              <h1 style={{ fontFamily: "var(--ff-head)" }} className="text-4xl lg:text-5xl">{editingWork ? "Edit Project" : "New Project"}</h1>
-            </div>
-
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-12">
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-                <div className="ci-group mb-0">
-                  <label className="ci-label">Project Title</label>
-                  <input name="title" type="text" defaultValue={editingWork?.title} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Neon Horizon" />
-                </div>
-                <div className="ci-group mb-0">
-                  <label className="ci-label">URL Slug</label>
-                  <input name="slug" type="text" defaultValue={editingWork?.slug} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. neon-horizon" />
-                </div>
-                <div className="ci-group mb-0">
-                  <label className="ci-label">Pill Text</label>
-                  <input name="pill" type="text" defaultValue={editingWork?.pill} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Case Study" />
-                </div>
-                <div className="ci-group mb-0">
-                  <label className="ci-label">Client Name</label>
-                  <input name="clientName" type="text" defaultValue={editingWork?.clientName} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Acme Corp" />
-                </div>
-                <div className="ci-group mb-0 md:col-span-2">
-                  <label className="ci-label">Client Type</label>
-                  <input name="clientType" type="text" defaultValue={editingWork?.clientType} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Tech Startup" />
-                </div>
-              </div>
-
-              <div className="ci-group mb-0">
-                <label className="ci-label">Services Provided</label>
-                <input name="services" type="text" defaultValue={editingWork?.services} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors" placeholder="e.g. Branding, UI/UX, Web Development" />
-              </div>
-
-              <div className="ci-group mb-0">
-                <label className="ci-label">The Brief</label>
-                <textarea name="brief" rows={3} defaultValue={editingWork?.brief} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors resize-none" placeholder="Describe the initial problem or request..."></textarea>
-              </div>
-
-              <div className="ci-group mb-0">
-                <label className="ci-label">The Big Idea</label>
-                <textarea name="bigIdea" rows={3} defaultValue={editingWork?.bigIdea} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors resize-none" placeholder="Explain the creative approach and execution..."></textarea>
-              </div>
-
-              <div className="ci-group mb-0">
-                <label className="ci-label">The Result</label>
-                <textarea name="result" rows={3} defaultValue={editingWork?.result} required style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent border-b border-black/20 text-black placeholder-black/30 focus:outline-none focus:border-black transition-colors resize-none" placeholder="Share the final impact and metrics..."></textarea>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 pt-8 border-t border-black/10">
-                <div className="ci-group mb-0">
-                  <label className="ci-label">Thumbnail Image</label>
-                  <input type="file" accept="image/*" onChange={(e) => setThumbnailFile(e.target.files?.[0] || null)} style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent text-black file:mr-4 file:py-2 file:px-4 file:rounded-none file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-zinc-200 file:text-black hover:file:bg-zinc-700 transition-colors cursor-pointer" />
-                  {thumbnailFile ? (
-                    <p className="text-[10px] uppercase tracking-widest text-green-400 mt-2">New file: {thumbnailFile.name}</p>
-                  ) : editingWork?.thumbnailUrl ? (
-                    <p className="text-[10px] uppercase tracking-widest text-black/50 mt-2">Active thumbnail present</p>
-                  ) : null}
-                </div>
-                <div className="ci-group mb-0">
-                  <label className="ci-label">Banner Image</label>
-                  <input type="file" accept="image/*" onChange={(e) => setBannerFile(e.target.files?.[0] || null)} style={{ fontFamily: "var(--ff-body)" }} className="w-full py-3 bg-transparent text-black file:mr-4 file:py-2 file:px-4 file:rounded-none file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-black file:text-white hover:file:bg-zinc-700 transition-colors cursor-pointer" />
-                  {bannerFile ? (
-                    <p className="text-[10px] uppercase tracking-widest text-green-400 mt-2">New file: {bannerFile.name}</p>
-                  ) : editingWork?.bannerUrl ? (
-                    <p className="text-[10px] uppercase tracking-widest text-black/50 mt-2">Active banner present</p>
-                  ) : null}
-                </div>
-                <div className="ci-group mb-0 md:col-span-2">
-                  <label className="ci-label flex justify-between">
-                    <span>Gallery Images</span>
-                    <span style={{ textTransform: "lowercase", letterSpacing: "normal" }} className="text-black/40">{galleryFiles.length} selected</span>
-                  </label>
-                  <div 
-                    onDragOver={handleDragOver}
-                    onDragLeave={handleDragLeave}
-                    onDrop={handleDrop}
-                    className={`relative w-full py-10 mt-2 border-2 border-dashed ${isDragging ? "border-black bg-black/5" : "border-black/20 bg-transparent"} transition-colors flex flex-col items-center justify-center text-center`}
-                  >
-                    <input type="file" accept="image/*" multiple onChange={handleGallerySelect} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-                    <span style={{ fontFamily: "var(--ff-body)" }} className="text-sm text-black/40">Drag & drop gallery files here or click to browse</span>
-                  </div>
-
-                  {galleryFiles.length > 0 && (
-                    <div className="mt-4 flex flex-col gap-2">
-                      {galleryFiles.map((file, idx) => (
-                        <div key={`${file.name}-${idx}`} className="flex items-center justify-between py-2 border-b border-black/10">
-                          <span style={{ fontFamily: "var(--ff-body)" }} className="text-xs text-black/70 truncate">{file.name}</span>
-                          <button type="button" onClick={() => removeGalleryFile(idx)} className="text-black/40 hover:text-red-500 transition-colors">
-                            &times;
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="pt-8 flex items-center gap-6">
-                <button 
-                  type="submit" 
-                  disabled={isSubmitting}
-                  style={{ fontFamily: "var(--ff-label)", backgroundColor: "var(--pp-card-red)", color: "var(--page-ink)" }}
-                  className="px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-black hover:text-white transition-colors disabled:opacity-50 flex items-center gap-3"
-                >
-                  {isSubmitting ? "Processing..." : (editingWork ? "Update Project" : "Publish Project")}
-                </button>
-                {editingWork && (
-                  <button 
-                    type="button" 
-                    onClick={resetForm}
-                    disabled={isSubmitting}
-                    style={{ fontFamily: "var(--ff-label)" }}
-                    className="px-10 py-4 text-xs font-bold tracking-[0.15em] uppercase text-black bg-transparent border border-black/20 hover:border-black transition-colors disabled:opacity-50"
-                  >
-                    Cancel
-                  </button>
-                )}
-                {isSubmitting && loadingState && (
-                  <span style={{ fontFamily: "var(--ff-body)" }} className="text-xs text-black/50 animate-pulse ml-2">{loadingState}</span>
-                )}
-              </div>
-            </form>
-          </div>
+          <WorkForm
+            editingWork={editingWork}
+            form={form}
+            slugTouched={slugTouched}
+            isDirty={isDirty}
+            isSubmitting={isSubmitting}
+            loadingState={loadingState}
+            completeSections={completeSections}
+            projectInfoChecks={projectInfoChecks}
+            websitePreviewChecks={websitePreviewChecks}
+            productChecks={productChecks}
+            brandingChecks={brandingChecks}
+            licenseChecks={licenseChecks}
+            thumbnailFile={thumbnailFile}
+            bannerFile={bannerFile}
+            galleryItems={galleryItems}
+            brandLogoFile={brandLogoFile}
+            clientPhotoFile={clientPhotoFile}
+            websitePreviewFile={websitePreviewFile}
+            productVideoFile={productVideoFile}
+            brandingItems={brandingItems}
+            draggingTarget={draggingTarget}
+            setThumbnailFile={setThumbnailFile}
+            setBannerFile={setBannerFile}
+            setBrandLogoFile={setBrandLogoFile}
+            setClientPhotoFile={setClientPhotoFile}
+            setWebsitePreviewFile={setWebsitePreviewFile}
+            setProductVideoFile={setProductVideoFile}
+            updateField={updateField}
+            handleTitleChange={handleTitleChange}
+            handleSlugChange={handleSlugChange}
+            normalizeFieldOnBlur={normalizeFieldOnBlur}
+            handleDragOver={handleDragOver}
+            handleDragLeave={handleDragLeave}
+            handleDrop={handleDrop}
+            handleGallerySelect={handleGallerySelect}
+            handleBrandingSelect={handleBrandingSelect}
+            toggleGalleryRemoved={toggleMediaRemoved(setGalleryItems)}
+            toggleBrandingRemoved={toggleMediaRemoved(setBrandingItems)}
+            moveGalleryItem={moveMediaItem(setGalleryItems)}
+            moveBrandingItem={moveMediaItem(setBrandingItems)}
+            clearedFields={clearedFields}
+            toggleClearedField={toggleClearedField}
+            handleSubmit={handleSubmit}
+            handleCancel={handleCancel}
+          />
         )}
 
       </main>
